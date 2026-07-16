@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MLBlobby</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- ===== Top bar ===== -->
+  <header class="topbar">
+    <div class="identity">
+      <div class="mood-chip" id="moodChip">🥚</div>
+      <div class="identity-text">
+        <div class="pet-name" id="petName">…</div>
+        <div class="pet-sub" id="petSub">waiting to hatch</div>
+      </div>
+    </div>
+    <div class="statbars" id="statbars"></div>
+  </header>
+
+  <!-- ===== Main ===== -->
+  <div class="main">
+    <div class="left">
+
+      <!-- Scene -->
+      <div class="scene">
+        <div class="location-chips">
+          <div class="chip chip-active">Home</div>
+          <div class="chip chip-soon">Park · soon</div>
+          <div class="chip chip-soon">Beach · soon</div>
+        </div>
+        <div class="blob-wrap">
+          <div class="blob-anim" id="blobAnim">
+            <svg viewBox="0 0 200 185" id="blobSvg">
+              <ellipse cx="100" cy="172" rx="62" ry="9" fill="#dcc9e0" opacity="0.55"/>
+              <g id="blobBody">
+                <ellipse class="blob-fill" cx="33" cy="100" rx="15" ry="10" transform="rotate(24 33 100)"/>
+                <ellipse class="blob-fill" cx="167" cy="100" rx="15" ry="10" transform="rotate(-24 167 100)"/>
+                <ellipse class="blob-fill" cx="76" cy="160" rx="14" ry="11"/>
+                <ellipse class="blob-fill" cx="124" cy="160" rx="14" ry="11"/>
+                <ellipse class="blob-fill" cx="100" cy="102" rx="64" ry="60"/>
+                <ellipse cx="78" cy="70" rx="20" ry="12" fill="#ffffff" opacity="0.25" transform="rotate(-18 78 70)"/>
+                <ellipse id="cheekL" cx="68" cy="118" rx="9" ry="6" fill="#f791b5" opacity="0.35"/>
+                <ellipse id="cheekR" cx="132" cy="118" rx="9" ry="6" fill="#f791b5" opacity="0.35"/>
+                <g id="eyesOpen" class="blink">
+                  <circle cx="79" cy="88" r="12" fill="#332b3a"/>
+                  <circle cx="121" cy="88" r="12" fill="#332b3a"/>
+                  <circle cx="83" cy="84" r="4" fill="#ffffff"/>
+                  <circle cx="125" cy="84" r="4" fill="#ffffff"/>
+                </g>
+                <g id="eyesSleep" class="hide">
+                  <path d="M68,88 Q79,96 90,88" stroke="#332b3a" stroke-width="4" fill="none" stroke-linecap="round"/>
+                  <path d="M110,88 Q121,96 132,88" stroke="#332b3a" stroke-width="4" fill="none" stroke-linecap="round"/>
+                </g>
+                <g id="eyesDead" class="hide">
+                  <path d="M71,80 L87,96 M87,80 L71,96" stroke="#332b3a" stroke-width="4" stroke-linecap="round"/>
+                  <path d="M113,80 L129,96 M129,80 L113,96" stroke="#332b3a" stroke-width="4" stroke-linecap="round"/>
+                </g>
+                <path id="mouth" d="M92,116 Q100,123 108,116" stroke="#332b3a" stroke-width="4" fill="none" stroke-linecap="round"/>
+                <ellipse id="tear" class="hide drip" cx="66" cy="104" rx="4" ry="6" fill="#8fc7ee"/>
+                <ellipse id="sweat" class="hide drip" cx="146" cy="52" rx="5" ry="8" fill="#8fc7ee"/>
+              </g>
+              <g id="zzz" class="hide">
+                <text x="146" y="46" font-family="Nunito" font-weight="900" font-size="20" fill="#a99ac9" class="floatz">z</text>
+                <text x="158" y="32" font-family="Nunito" font-weight="900" font-size="14" fill="#c3b6dd" class="floatz floatz-late">z</text>
+              </g>
+              <g id="ball" class="hide wobble-ball">
+                <circle cx="170" cy="164" r="10" fill="#f6c66a"/>
+                <path d="M160,164 Q170,157 180,164" stroke="#e59f3c" stroke-width="2.5" fill="none"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+        <div class="status-pill" id="statusPill">A new friend is on the way…</div>
+
+        <!-- Death overlay -->
+        <div class="death-overlay" id="deathOverlay" hidden>
+          <div class="death-card">
+            <div class="death-emoji">🪦</div>
+            <div class="death-title" id="deathTitle"></div>
+            <div class="death-sub" id="deathSub"></div>
+            <div class="death-buttons">
+              <button class="btn-ghost" id="deathGraveBtn">Visit graveyard</button>
+              <button class="btn-primary" id="deathHatchBtn">Hatch a new pet</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Log -->
+      <div class="log-card">
+        <div class="log-title">● pet log</div>
+        <div class="log-lines" id="logLines"></div>
+      </div>
+    </div>
+
+    <!-- ===== Sidebar ===== -->
+    <aside class="sidebar">
+      <div class="sidebar-label">Actions</div>
+      <div class="action-list" id="actionList"></div>
+      <div class="spacer"></div>
+      <button class="grave-btn" id="graveBtn">🪦 Graveyard (0)</button>
+      <button class="release-btn" id="releaseBtn">release pet…</button>
+    </aside>
+  </div>
+
+  <!-- ===== Hatch overlay ===== -->
+  <div class="overlay" id="hatchOverlay" hidden>
+    <div class="modal hatch-modal">
+      <svg width="120" height="140" viewBox="0 0 120 140" class="egg">
+        <ellipse cx="60" cy="78" rx="44" ry="56" fill="#fdf0dd" stroke="#efd9bb" stroke-width="3"/>
+        <circle cx="46" cy="62" r="7" fill="#f5cfe0"/>
+        <circle cx="74" cy="90" r="9" fill="#cfe4f5"/>
+        <circle cx="60" cy="46" r="5" fill="#d9ecd0"/>
+      </svg>
+      <div class="hatch-title">An egg is wiggling…</div>
+      <div class="hatch-sub">Give your new friend a name to hatch it.</div>
+      <input id="nameInput" placeholder="Blob" maxlength="14" autocomplete="off">
+      <button class="btn-primary hatch-btn" id="hatchBtn">Hatch! 🐣</button>
+    </div>
+  </div>
+
+  <!-- ===== Graveyard overlay ===== -->
+  <div class="overlay" id="graveOverlay" hidden>
+    <div class="modal grave-modal" id="graveModal">
+      <div class="grave-header">
+        <div class="grave-title">🪦 Pet Cemetery</div>
+        <button class="grave-close" id="graveCloseBtn">✕</button>
+      </div>
+      <div class="grave-subtitle" id="graveSubtitle"></div>
+      <div class="grave-list" id="graveList"></div>
+    </div>
+  </div>
+
+</div>
+<script src="app.js"></script>
+</body>
+</html>
