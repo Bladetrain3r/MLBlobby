@@ -93,6 +93,11 @@ input, button { font-family: 'Nunito', sans-serif; }
 .action-text { display: flex; flex-direction: column; }
 .action-label { font-weight: 900; font-size: 14px; color: #4a4152; }
 .action-desc { font-weight: 700; font-size: 11px; color: #a79bb0; }
+.submenu { display: flex; flex-direction: column; gap: 6px; padding: 2px 0 2px 18px; }
+.sub-btn { padding: 7px 10px; border-radius: 13px; background: #fbf6fb; border-color: #efe4f0; }
+.sub-btn .action-icon { width: 28px; height: 28px; border-radius: 9px; font-size: 14px; background: #f4ecf6; }
+.sub-btn .action-label { font-size: 13px; }
+.sub-btn .action-desc { font-size: 10.5px; }
 .spacer { flex: 1; }
 .grave-btn { padding: 10px 12px; border-radius: 14px; border: 2px solid #eee5f2; background: #f8f4fa; font-weight: 800; font-size: 13px; color: #8d7f97; cursor: pointer; }
 .grave-btn:hover { background: #f1e9f6; }

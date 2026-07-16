@@ -76,6 +76,38 @@ maybe-later, to be decided when the feature is built. Port note: don't port
 `_dimensional_fold` verbatim from `MLBabel_Experimental.py` — it has a missing-parens
 bug (`return self._deep_scramble`) on the <3-fragments path.
 
+## 2026-07-16 — File layout: sim.js / blob.js / app.js
+
+Split per the magic launcher ~500 LOC/file convention. `sim.js` is the simulation
+core + tuning + persistence (no DOM); `blob.js` owns everything that touches the
+blob SVG (future home of mood idle-animations and age-unlocked cosmetics);
+`app.js` is UI wiring. Classic scripts sharing `window.MLSim` / `window.MLBlob`
+globals, NOT ES modules — modules break over `file://` and this stays an
+open-the-file static page. The future language engine gets its own `babel.js`
+the same way.
+
+## 2026-07-16 — Food choices (first action sub-menu)
+
+Feed expands into a sub-menu of three foods instead of acting directly:
+
+| food | hunger | fun | energy | idea |
+|---|---|---|---|---|
+| Dry food 🥣 | +40 | −5 | +10 | filling but boring |
+| Wet food 🍲 | +25 | +10 | +5 | the balanced default |
+| Treat 🍪 | **−10** | +15 | 0 | empty calories — joy that spoils the appetite |
+
+The treat's negative hunger is the literal reading of the spec ("treat: −hung
++fun") — a real tradeoff rather than a strictly-better snack, and it gives the
+treat a niche as the safe "dessert" for a stuffed blobby: the overeat/vomit rule
+(hunger ≥ 90) now only applies to foods that actually fill (dry/wet). Energy
+values are unspecified carry-over flavor from the old flat Feed (+10 energy);
+flip any of these numbers in `FOODS` (sim.js) if the feel is off.
+
+## Planned (not yet built)
+
+- Mood-dependent idle animations for the blob (blob.js).
+- Simple cosmetics that unlock with age — a reward for good stewardship (blob.js).
+
 ## Open questions
 
 - **Loneliness window** — 15 min without interaction is prototype-era tuning; at
